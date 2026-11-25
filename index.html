@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AtWorks — Software for Indian businesses</title>
+  <meta name="description" content="AtWorks builds live web software for restaurants, inventory, and local businesses across India. Products: AtRestro, AtStock.">
+  <meta property="og:title" content="AtWorks">
+  <meta property="og:description" content="Live software for restaurants, inventory, and growing Indian businesses.">
+  <meta property="og:url" content="https://www.atworks.in">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://www.atworks.in/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0d0c;
+      --bg-elev: #161412;
+      --ink: #f4efe6;
+      --muted: #a89f92;
+      --line: rgba(244, 239, 230, 0.12);
+      --amber: #e8a317;
+      --amber-deep: #c4840c;
+      --restro: #f0b429;
+      --stock: #3db8a8;
+      --max: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Manrope", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Atmosphere — warm, not purple */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(232, 163, 23, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(61, 184, 168, 0.08), transparent 50%),
+        linear-gradient(180deg, #12100e 0%, var(--bg) 40%, #0a0908 100%);
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(14, 13, 12, 0.72);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s var(--ease);
+    }
+
+    .nav.is-scrolled { border-bottom-color: var(--line); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand img { height: 36px; width: auto; display: block; }
+
+    .brand-word {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #1a1408 !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      transition: transform 0.25s var(--ease), background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--restro);
+      transform: translateY(-1px);
+      color: #1a1408 !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    /* Hero — one composition, brand first */
+    .hero {
+      min-height: min(92vh, 820px);
+      display: grid;
+      align-items: end;
+      padding: 4.5rem 0 5rem;
+      position: relative;
+    }
+
+    .hero-brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(3.8rem, 14vw, 8.5rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.1s forwards;
+    }
+
+    .hero-brand span {
+      background: linear-gradient(120deg, var(--ink) 40%, var(--amber) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-line {
+      max-width: 34rem;
+      font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+      color: var(--muted);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.25s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.4s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.9rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease), background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #1a1408;
+    }
+
+    .btn-primary:hover { background: var(--restro); }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover { border-color: rgba(244, 239, 230, 0.35); }
+
+    .hero-meta {
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.55s forwards;
+    }
+
+    .hero-meta strong { color: var(--ink); font-weight: 600; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections */
+    section { padding: 5rem 0; }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 36rem;
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Products */
+    .products-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 800px) {
+      .products-grid { grid-template-columns: 1.15fr 1fr; }
+    }
+
+    .product {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      padding: 2rem;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), border-color 0.3s;
+    }
+
+    .product::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+
+    .product-restro::before { background: var(--restro); }
+    .product-stock::before { background: var(--stock); }
+
+    .product:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244, 239, 230, 0.28);
+    }
+
+    .product:hover::before { opacity: 0.5; }
+
+    .product-top { position: relative; z-index: 1; }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(67, 233, 123, 0.12);
+      color: #6ee7a8;
+      border: 1px solid rgba(110, 231, 168, 0.25);
+    }
+
+    .product h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .product p {
+      color: var(--muted);
+      max-width: 28rem;
+      font-size: 1rem;
+    }
+
+    .product-foot {
+      position: relative;
+      z-index: 1;
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .product-url {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .product-go {
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .product-restro .product-go { color: var(--restro); }
+    .product-stock .product-go { color: var(--stock); }
+
+    .custom-note {
+      margin-top: 1.25rem;
+      padding: 1.5rem 1.75rem;
+      border-radius: 16px;
+      border: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .custom-note strong { color: var(--ink); }
+
+    /* Credibility */
+    .cred {
+      border-block: 1px solid var(--line);
+      background: rgba(22, 20, 18, 0.6);
+    }
+
+    .cred-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .cred-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    }
+
+    .cred-item h4 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cred-item p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Roadmap secondary */
+    .roadmap-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .roadmap-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    .road-card {
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: transparent;
+    }
+
+    .road-card .soon {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .road-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .road-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Contact */
+    .contact-panel {
+      display: grid;
+      gap: 2rem;
+      padding: 2.5rem;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(232, 163, 23, 0.08), transparent 45%),
+        var(--bg-elev);
+    }
+
+    @media (min-width: 800px) {
+      .contact-panel {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+      }
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--amber);
+      border-bottom: 1px solid rgba(232, 163, 23, 0.35);
+      transition: color 0.2s;
+    }
+
+    .contact-email:hover { color: var(--restro); }
+
+    .contact-aside {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-aside a { color: var(--ink); font-weight: 600; }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0 3rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    footer a { color: var(--amber); }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1.25rem 1rem;
+        background: rgba(14, 13, 12, 0.96);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links li { border-top: 1px solid var(--line); }
+
+      .nav-links a {
+        display: block;
+        padding: 0.9rem 0;
+      }
+
+      .nav-cta { justify-content: center; margin-top: 0.25rem; }
+
+      .hero { min-height: auto; padding-top: 3rem; padding-bottom: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top" aria-label="AtWorks home">
+        <img src="./atworks-logo-light.png" alt="">
+        <span class="brand-word">AtWorks</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-cta" href="mailto:info@atworks.in">info@atworks.in</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div>
+        <h1 class="hero-brand"><span>AtWorks</span></h1>
+        <p class="hero-line">We build and ship web software for Indian restaurants, clinics, and local operators — products teams actually use on the floor.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">See live products</a>
+          <a class="btn btn-ghost" href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer">Open AtRestro</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>Based in</strong> Dhule, Maharashtra · India</span>
+          <span><strong>Contact</strong> info@atworks.in</span>
+          <span><strong>Building since</strong> 2021</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="shell">
+      <p class="section-kicker reveal">Products</p>
+      <h2 class="section-title reveal">Live software, not slides</h2>
+      <p class="section-sub reveal">AWS reviewers and customers should see working products first. These are in production today.</p>
+
+      <div class="products-grid">
+        <a class="product product-restro reveal" href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer">
+          <div class="product-top">
+            <span class="badge">Live</span>
+            <h3>AtRestro</h3>
+            <p>Multi-tenant restaurant POS for Indian kitchens — waiters, kitchen display, GST billing, inventory, and owner reports. Built for floor speed, not demos.</p>
+          </div>
+          <div class="product-foot">
+            <span class="product-url">atrestro.atworks.in</span>
+            <span class="product-go">Open product →</span>
+          </div>
+        </a>
+
+        <a class="product product-stock reveal" href="https://atstock.atworks.in" target="_blank" rel="noopener noreferrer">
+          <div class="product-top">
+            <span class="badge">Live</span>
+            <h3>AtStock</h3>
+            <p>Facility inventory with QR-linked drawers — hospitals and ops teams track rooms, stock, and items without spreadsheet chaos.</p>
+          </div>
+          <div class="product-foot">
+            <span class="product-url">atstock.atworks.in</span>
+            <span class="product-go">Open product →</span>
+          </div>
+        </a>
+      </div>
+
+      <p class="custom-note reveal"><strong>Also shipping:</strong> custom web apps and event tooling for local businesses (including ticketing). Tell us the workflow — we scope what you need.</p>
+    </section>
+
+    <section id="about" class="cred">
+      <div class="shell cred-grid">
+        <div class="cred-item reveal">
+          <h4>Operator-first</h4>
+          <p>We design for waiters, nurses, and owners who need the next action in under two taps — not enterprise dashboards.</p>
+        </div>
+        <div class="cred-item reveal">
+          <h4>India-native</h4>
+          <p>GST, UPI, bilingual UX, and offline-friendly patterns where the floor demands it.</p>
+        </div>
+        <div class="cred-item reveal">
+          <h4>Bootstrapped builders</h4>
+          <p>Small team, live customers, iterating in production. Clear email on the company domain: info@atworks.in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell">
+      <p class="section-kicker reveal">Roadmap</p>
+      <h2 class="section-title reveal">What we are building next</h2>
+      <p class="section-sub reveal">Secondary to live products — honest pipeline, not vaporware.</p>
+      <div class="roadmap-list">
+        <div class="road-card reveal">
+          <p class="soon">In progress</p>
+          <h3>AtTransit</h3>
+          <p>Logistics and fleet visibility for regional operators.</p>
+        </div>
+        <div class="road-card reveal">
+          <p class="soon">Planned</p>
+          <h3>AtLeuf</h3>
+          <p>Petrol pump ops — sales, stock, and station reporting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="shell" style="padding-bottom: 5.5rem;">
+      <div class="contact-panel reveal">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2 class="section-title" style="margin-bottom: 0.5rem;">Talk to AtWorks</h2>
+          <p style="color: var(--muted); max-width: 28rem;">Restaurant, clinic, or local ops — if you need software that works on the floor, write to us.</p>
+          <a class="contact-email" href="mailto:info@atworks.in">info@atworks.in</a>
+        </div>
+        <div class="contact-aside">
+          <p>We typically reply within one business day.</p>
+          <p style="margin-top: 1rem;">Products: <a href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer">AtRestro</a> · <a href="https://atstock.atworks.in" target="_blank" rel="noopener noreferrer">AtStock</a></p>
+          <p style="margin-top: 1rem;">Shortcuts: <a href="/atrestro">/atrestro</a> · <a href="/atstock">/atstock</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <p>© 2026 AtWorks · Made in India</p>
+      <p><a href="mailto:info@atworks.in">info@atworks.in</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const toggle = document.getElementById("navToggle");
+    const links = document.getElementById("navLinks");
+
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("is-scrolled", window.scrollY > 20);
+    }, { passive: true });
+
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    links.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        links.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
