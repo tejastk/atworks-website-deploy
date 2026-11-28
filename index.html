@@ -1,699 +1,374 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="scroll-smooth" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AtWorks — Software for Indian businesses</title>
-  <meta name="description" content="AtWorks builds live web software for restaurants, inventory, and local businesses across India. Products: AtRestro, AtStock.">
-  <meta property="og:title" content="AtWorks">
-  <meta property="og:description" content="Live software for restaurants, inventory, and growing Indian businesses.">
-  <meta property="og:url" content="https://www.atworks.in">
+  <title>AtWorks — Floor software for Indian restaurants &amp; facilities</title>
+  <meta name="description" content="AtWorks builds production SaaS used every shift: AtRestro restaurant POS (KDS, GST, multi-outlet, QR ordering) and AtStock facility inventory (QR drawers, EN + Marathi). Bootstrapped in Dhule since 2021. info@atworks.in">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://atworks.in/">
+  <meta property="og:title" content="AtWorks — Floor software that runs every shift">
+  <meta property="og:description" content="Live production SaaS for Indian restaurants and facilities. AtRestro POS + AtStock inventory. Built in Dhule since 2021.">
+  <meta property="og:url" content="https://atworks.in/">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://www.atworks.in/">
+  <meta property="og:site_name" content="AtWorks">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0f14">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { DEFAULT: '#0a0f14', elev: '#121a22', soft: '#1a2430' },
+            chalk: { DEFAULT: '#e8eef4', muted: '#93a4b5', faint: '#5d7083' },
+            ember: { DEFAULT: '#f0a03a', deep: '#d4841f' },
+            sea: { DEFAULT: '#2cb5a0', deep: '#1f8f7e' },
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          boxShadow: {
+            glow: '0 0 80px -20px rgba(240, 160, 58, 0.35)',
+            panel: '0 24px 60px -30px rgba(0,0,0,0.65)',
+          },
+          keyframes: {
+            rise: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            drift: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.75' },
+            },
+          },
+          animation: {
+            rise: 'rise 0.85s cubic-bezier(0.22,1,0.36,1) both',
+            drift: 'drift 7s ease-in-out infinite',
+            pulseSoft: 'pulseSoft 5s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --bg: #0e0d0c;
-      --bg-elev: #161412;
-      --ink: #f4efe6;
-      --muted: #a89f92;
-      --line: rgba(244, 239, 230, 0.12);
-      --amber: #e8a317;
-      --amber-deep: #c4840c;
-      --restro: #f0b429;
-      --stock: #3db8a8;
-      --max: 1120px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: "Manrope", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .shell {
-      width: min(100% - 2.5rem, var(--max));
-      margin-inline: auto;
-    }
-
-    /* Atmosphere — warm, not purple */
-    .atmosphere {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(232, 163, 23, 0.18), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(61, 184, 168, 0.08), transparent 50%),
-        linear-gradient(180deg, #12100e 0%, var(--bg) 40%, #0a0908 100%);
-    }
-
     .grain {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
     }
-
-    /* Nav */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(14, 13, 12, 0.72);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s var(--ease);
-    }
-
-    .nav.is-scrolled { border-bottom-color: var(--line); }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.85rem 0;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .brand img { height: 36px; width: auto; display: block; }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--ink); }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      background: var(--amber);
-      color: #1a1408 !important;
-      font-weight: 700 !important;
-      font-size: 0.85rem !important;
-      transition: transform 0.25s var(--ease), background 0.2s;
-    }
-
-    .nav-cta:hover {
-      background: var(--restro);
-      transform: translateY(-1px);
-      color: #1a1408 !important;
-    }
-
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--line);
-      color: var(--ink);
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1.2rem;
-    }
-
-    /* Hero — one composition, brand first */
-    .hero {
-      min-height: min(92vh, 820px);
-      display: grid;
-      align-items: end;
-      padding: 4.5rem 0 5rem;
-      position: relative;
-    }
-
-    .hero-brand {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(3.8rem, 14vw, 8.5rem);
-      font-weight: 700;
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: rise 0.9s var(--ease) 0.1s forwards;
-    }
-
-    .hero-brand span {
-      background: linear-gradient(120deg, var(--ink) 40%, var(--amber) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-line {
-      max-width: 34rem;
-      font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-      color: var(--muted);
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: rise 0.9s var(--ease) 0.25s forwards;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      opacity: 0;
-      animation: rise 0.9s var(--ease) 0.4s forwards;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.9rem 1.35rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: 1px solid transparent;
-      transition: transform 0.25s var(--ease), background 0.2s, border-color 0.2s;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: var(--amber);
-      color: #1a1408;
-    }
-
-    .btn-primary:hover { background: var(--restro); }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--line);
-      color: var(--ink);
-    }
-
-    .btn-ghost:hover { border-color: rgba(244, 239, 230, 0.35); }
-
-    .hero-meta {
-      margin-top: 3rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem 2rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      opacity: 0;
-      animation: rise 0.9s var(--ease) 0.55s forwards;
-    }
-
-    .hero-meta strong { color: var(--ink); font-weight: 600; }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Sections */
-    section { padding: 5rem 0; }
-
-    .section-kicker {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--amber);
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      max-width: 36rem;
-      margin-bottom: 2.5rem;
-      font-size: 1.05rem;
-    }
-
-    /* Products */
-    .products-grid {
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    @media (min-width: 800px) {
-      .products-grid { grid-template-columns: 1.15fr 1fr; }
-    }
-
-    .product {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 320px;
-      padding: 2rem;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      background: var(--bg-elev);
-      overflow: hidden;
-      transition: transform 0.35s var(--ease), border-color 0.3s;
-    }
-
-    .product::before {
-      content: "";
-      position: absolute;
-      inset: auto -20% -40% auto;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      filter: blur(40px);
-      opacity: 0.35;
-      pointer-events: none;
-      transition: opacity 0.35s;
-    }
-
-    .product-restro::before { background: var(--restro); }
-    .product-stock::before { background: var(--stock); }
-
-    .product:hover {
-      transform: translateY(-4px);
-      border-color: rgba(244, 239, 230, 0.28);
-    }
-
-    .product:hover::before { opacity: 0.5; }
-
-    .product-top { position: relative; z-index: 1; }
-
-    .badge {
-      display: inline-block;
-      margin-bottom: 1rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(67, 233, 123, 0.12);
-      color: #6ee7a8;
-      border: 1px solid rgba(110, 231, 168, 0.25);
-    }
-
-    .product h3 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      letter-spacing: -0.03em;
-      margin-bottom: 0.75rem;
-    }
-
-    .product p {
-      color: var(--muted);
-      max-width: 28rem;
-      font-size: 1rem;
-    }
-
-    .product-foot {
-      position: relative;
-      z-index: 1;
-      margin-top: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .product-url {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .product-go {
-      font-weight: 700;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .product-restro .product-go { color: var(--restro); }
-    .product-stock .product-go { color: var(--stock); }
-
-    .custom-note {
-      margin-top: 1.25rem;
-      padding: 1.5rem 1.75rem;
-      border-radius: 16px;
-      border: 1px dashed var(--line);
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .custom-note strong { color: var(--ink); }
-
-    /* Credibility */
-    .cred {
-      border-block: 1px solid var(--line);
-      background: rgba(22, 20, 18, 0.6);
-    }
-
-    .cred-grid {
-      display: grid;
-      gap: 2rem;
-    }
-
-    @media (min-width: 720px) {
-      .cred-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    }
-
-    .cred-item h4 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.35rem;
-      margin-bottom: 0.4rem;
-      letter-spacing: -0.02em;
-    }
-
-    .cred-item p { color: var(--muted); font-size: 0.95rem; }
-
-    /* Roadmap secondary */
-    .roadmap-list {
-      display: grid;
-      gap: 1rem;
-    }
-
-    @media (min-width: 720px) {
-      .roadmap-list { grid-template-columns: 1fr 1fr; }
-    }
-
-    .road-card {
-      padding: 1.5rem;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: transparent;
-    }
-
-    .road-card .soon {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .road-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .road-card p { color: var(--muted); font-size: 0.95rem; }
-
-    /* Contact */
-    .contact-panel {
-      display: grid;
-      gap: 2rem;
-      padding: 2.5rem;
-      border-radius: 24px;
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(145deg, rgba(232, 163, 23, 0.08), transparent 45%),
-        var(--bg-elev);
-    }
-
-    @media (min-width: 800px) {
-      .contact-panel {
-        grid-template-columns: 1.2fr 0.8fr;
-        align-items: center;
-      }
-    }
-
-    .contact-email {
-      display: inline-block;
-      margin-top: 1rem;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      color: var(--amber);
-      border-bottom: 1px solid rgba(232, 163, 23, 0.35);
-      transition: color 0.2s;
-    }
-
-    .contact-email:hover { color: var(--restro); }
-
-    .contact-aside {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .contact-aside a { color: var(--ink); font-weight: 600; }
-
-    /* Footer */
-    footer {
-      padding: 2.5rem 0 3rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    footer a { color: var(--amber); }
-
-    /* Reveal on scroll */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
     }
-
-    .reveal.in {
-      opacity: 1;
-      transform: none;
+    .reveal.in { opacity: 1; transform: none; }
+    .hero-visual {
+      background:
+        linear-gradient(135deg, rgba(10,15,20,0.15), rgba(10,15,20,0.55)),
+        url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
     }
-
-    @media (max-width: 760px) {
-      .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 0.5rem 1.25rem 1rem;
-        background: rgba(14, 13, 12, 0.96);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav-links.open { display: flex; }
-
-      .nav-links li { border-top: 1px solid var(--line); }
-
-      .nav-links a {
-        display: block;
-        padding: 0.9rem 0;
-      }
-
-      .nav-cta { justify-content: center; margin-top: 0.25rem; }
-
-      .hero { min-height: auto; padding-top: 3rem; padding-bottom: 3.5rem; }
+    .nav-scrolled {
+      border-color: rgba(232, 238, 244, 0.1) !important;
+      background: rgba(10, 15, 20, 0.85) !important;
+      backdrop-filter: blur(16px);
     }
   </style>
 </head>
-<body>
-  <div class="atmosphere" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+<body class="bg-ink text-chalk font-sans antialiased overflow-x-hidden">
+  <div class="fixed inset-0 -z-20 pointer-events-none"
+       style="background:
+         radial-gradient(ellipse 70% 45% at 12% -5%, rgba(240,160,58,0.16), transparent 55%),
+         radial-gradient(ellipse 55% 40% at 95% 10%, rgba(44,181,160,0.12), transparent 50%),
+         linear-gradient(180deg, #0d141c 0%, #0a0f14 40%, #070b10 100%);"
+       aria-hidden="true"></div>
+  <div class="grain fixed inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
 
-  <header class="nav" id="nav">
-    <div class="shell nav-inner">
-      <a class="brand" href="#top" aria-label="AtWorks home">
-        <img src="./atworks-logo-light.png" alt="AtWorks">
+  <header id="nav" class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
+      <a href="#top" class="inline-flex items-center gap-2.5" aria-label="AtWorks home">
+        <img src="./atworks-logo-light.png" alt="AtWorks" class="h-9 w-auto">
       </a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#products">Products</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a class="nav-cta" href="mailto:info@atworks.in">info@atworks.in</a></li>
-      </ul>
+
+      <button id="navToggle" type="button"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-chalk/15 text-chalk md:hidden"
+              aria-label="Open menu" aria-expanded="false">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <nav id="navLinks"
+           class="absolute left-0 right-0 top-full hidden flex-col gap-0 border-b border-chalk/10 bg-ink/95 px-5 py-2 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
+        <a href="#products" class="border-t border-chalk/10 py-3.5 text-[0.95rem] font-medium text-chalk-muted hover:text-chalk md:border-0 md:py-0">Products</a>
+        <a href="#about" class="border-t border-chalk/10 py-3.5 text-[0.95rem] font-medium text-chalk-muted hover:text-chalk md:border-0 md:py-0">About</a>
+        <a href="#contact" class="border-t border-chalk/10 py-3.5 text-[0.95rem] font-medium text-chalk-muted hover:text-chalk md:border-0 md:py-0">Contact</a>
+        <a href="mailto:info@atworks.in"
+           class="mt-1 mb-2 inline-flex items-center justify-center rounded-full bg-ember px-4 py-2.5 text-sm font-bold text-ink transition hover:-translate-y-0.5 hover:bg-ember-deep md:mb-0 md:mt-0">
+          Email us
+        </a>
+      </nav>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero shell">
-      <div>
-        <h1 class="hero-brand"><span>AtWorks</span></h1>
-        <p class="hero-line">We build and ship web software for Indian restaurants, clinics, and local operators — products teams actually use on the floor.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#products">See live products</a>
-          <a class="btn btn-ghost" href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer">Open AtRestro</a>
-        </div>
-        <div class="hero-meta">
-          <span><strong>Based in</strong> Dhule, Maharashtra · India</span>
-          <span><strong>Contact</strong> info@atworks.in</span>
-          <span><strong>Building since</strong> 2021</span>
+    <!-- Hero: one composition, brand-first -->
+    <section class="relative min-h-[min(92vh,860px)] overflow-hidden">
+      <div class="hero-visual absolute inset-0" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40 md:to-ink/25" aria-hidden="true"></div>
+      <div class="absolute -left-20 top-24 h-72 w-72 rounded-full bg-ember/20 blur-3xl animate-pulseSoft" aria-hidden="true"></div>
+      <div class="absolute bottom-10 right-10 h-64 w-64 rounded-full bg-sea/15 blur-3xl animate-pulseSoft" style="animation-delay:1.2s" aria-hidden="true"></div>
+
+      <div class="relative mx-auto flex min-h-[min(92vh,860px)] max-w-6xl flex-col justify-end px-5 pb-16 pt-20 md:justify-center md:px-8 md:pb-24 md:pt-16">
+        <p class="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ember animate-rise" style="animation-delay:0.05s">
+          Production SaaS · Dhule, India
+        </p>
+        <h1 class="font-display text-[clamp(3.4rem,12vw,7.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-chalk animate-rise" style="animation-delay:0.12s">
+          AtWorks
+        </h1>
+        <p class="mt-5 max-w-xl font-display text-[clamp(1.35rem,3.2vw,2rem)] font-semibold leading-snug tracking-[-0.02em] text-chalk animate-rise" style="animation-delay:0.22s">
+          Floor software that runs every shift.
+        </p>
+        <p class="mt-4 max-w-lg text-base leading-relaxed text-chalk-muted md:text-lg animate-rise" style="animation-delay:0.32s">
+          Live POS and inventory systems for Indian restaurants and facilities — built to work on the floor, not in a pitch deck.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3 animate-rise" style="animation-delay:0.42s">
+          <a href="#products"
+             class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ember px-5 py-3 text-sm font-bold text-ink transition hover:-translate-y-0.5 hover:bg-ember-deep">
+            See live products
+            <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+          </a>
+          <a href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer"
+             class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-chalk/20 bg-ink/40 px-5 py-3 text-sm font-bold text-chalk backdrop-blur transition hover:-translate-y-0.5 hover:border-chalk/40">
+            Open AtRestro
+            <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+          </a>
+          <a href="mailto:info@atworks.in"
+             class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-transparent px-4 py-3 text-sm font-semibold text-chalk-muted transition hover:text-chalk">
+            <span class="material-symbols-outlined text-[18px]">mail</span>
+            info@atworks.in
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="products" class="shell">
-      <p class="section-kicker reveal">Products</p>
-      <h2 class="section-title reveal">Live software, not slides</h2>
-      <p class="section-sub reveal">AWS reviewers and customers should see working products first. These are in production today.</p>
+    <!-- Products -->
+    <section id="products" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+      <p class="reveal font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ember">Products</p>
+      <h2 class="reveal mt-3 max-w-2xl font-display text-[clamp(1.9rem,4vw,2.85rem)] font-bold leading-tight tracking-[-0.03em]">
+        Two live systems. Used on the floor today.
+      </h2>
+      <p class="reveal mt-3 max-w-xl text-chalk-muted md:text-lg">
+        No brochureware. These products are in production — open them, sign in as a customer, run a shift.
+      </p>
 
-      <div class="products-grid">
-        <a class="product product-restro reveal" href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer">
-          <div class="product-top">
-            <span class="badge">Live</span>
-            <h3>AtRestro</h3>
-            <p>Multi-tenant restaurant POS for Indian kitchens — waiters, kitchen display, GST billing, inventory, and owner reports. Built for floor speed, not demos.</p>
+      <div class="mt-12 grid gap-8 lg:grid-cols-2">
+        <!-- AtRestro -->
+        <article class="reveal group relative overflow-hidden rounded-3xl border border-chalk/10 bg-ink-elev shadow-panel transition duration-300 hover:-translate-y-1 hover:border-ember/35">
+          <div class="relative h-52 overflow-hidden md:h-60">
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
+              alt="Restaurant service counter"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+              loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-elev via-ink-elev/30 to-transparent"></div>
+            <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-sea/30 bg-ink/70 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-sea backdrop-blur">
+              <span class="h-1.5 w-1.5 rounded-full bg-sea"></span> Live
+            </span>
           </div>
-          <div class="product-foot">
-            <span class="product-url">atrestro.atworks.in</span>
-            <span class="product-go">Open product →</span>
+          <div class="p-6 md:p-8">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display text-3xl font-bold tracking-[-0.03em]">AtRestro</h3>
+              <span class="material-symbols-outlined text-ember text-3xl">storefront</span>
+            </div>
+            <p class="mt-1 font-mono text-xs text-chalk-faint">atrestro.atworks.in</p>
+            <p class="mt-4 text-chalk-muted leading-relaxed">
+              Restaurant POS for Indian kitchens and multi-outlet ops — waiters, kitchen display, GST billing, inventory, and QR ordering. Built for floor speed.
+            </p>
+            <ul class="mt-5 space-y-2 text-sm text-chalk-muted">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-ember text-[18px]">check</span> POS + KDS + GST billing</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-ember text-[18px]">check</span> Multi-outlet &amp; role-based floor workflows</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-ember text-[18px]">check</span> QR ordering for dine-in tables</li>
+            </ul>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ember px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-ember-deep">
+                Open product
+                <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+              </a>
+              <a href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-chalk/15 px-5 py-2.5 text-sm font-semibold text-chalk-muted transition hover:border-chalk/30 hover:text-chalk">
+                Learn more
+              </a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a class="product product-stock reveal" href="https://atstock.atworks.in" target="_blank" rel="noopener noreferrer">
-          <div class="product-top">
-            <span class="badge">Live</span>
-            <h3>AtStock</h3>
-            <p>Facility inventory with QR-linked drawers — hospitals and ops teams track rooms, stock, and items without spreadsheet chaos.</p>
+        <!-- AtStock -->
+        <article class="reveal group relative overflow-hidden rounded-3xl border border-chalk/10 bg-ink-elev shadow-panel transition duration-300 hover:-translate-y-1 hover:border-sea/40">
+          <div class="relative h-52 overflow-hidden md:h-60">
+            <img
+              src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80"
+              alt="Facility inventory and medical supplies"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+              loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-elev via-ink-elev/30 to-transparent"></div>
+            <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-sea/30 bg-ink/70 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-sea backdrop-blur">
+              <span class="h-1.5 w-1.5 rounded-full bg-sea"></span> Live
+            </span>
           </div>
-          <div class="product-foot">
-            <span class="product-url">atstock.atworks.in</span>
-            <span class="product-go">Open product →</span>
+          <div class="p-6 md:p-8">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display text-3xl font-bold tracking-[-0.03em]">AtStock</h3>
+              <span class="material-symbols-outlined text-sea text-3xl">inventory_2</span>
+            </div>
+            <p class="mt-1 font-mono text-xs text-chalk-faint">atstock.atworks.in</p>
+            <p class="mt-4 text-chalk-muted leading-relaxed">
+              Facility and hospital inventory with QR-linked drawers and bins. Nurses and ops teams track rooms and stock without spreadsheet chaos — English and Marathi.
+            </p>
+            <ul class="mt-5 space-y-2 text-sm text-chalk-muted">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sea text-[18px]">check</span> QR drawers &amp; bins for physical locations</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sea text-[18px]">check</span> Hospital / facility stock workflows</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sea text-[18px]">check</span> Bilingual UI — English + Marathi</li>
+            </ul>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="https://atstock.atworks.in" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sea px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-sea-deep">
+                Open product
+                <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+              </a>
+              <a href="https://atstock.atworks.in" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-chalk/15 px-5 py-2.5 text-sm font-semibold text-chalk-muted transition hover:border-chalk/30 hover:text-chalk">
+                Learn more
+              </a>
+            </div>
           </div>
-        </a>
+        </article>
       </div>
-
-      <p class="custom-note reveal"><strong>Also shipping:</strong> custom web apps and event tooling for local businesses (including ticketing). Tell us the workflow — we scope what you need.</p>
     </section>
 
-    <section id="about" class="cred">
-      <div class="shell cred-grid">
-        <div class="cred-item reveal">
-          <h4>Operator-first</h4>
-          <p>We design for waiters, nurses, and owners who need the next action in under two taps — not enterprise dashboards.</p>
-        </div>
-        <div class="cred-item reveal">
-          <h4>India-native</h4>
-          <p>GST, UPI, bilingual UX, and offline-friendly patterns where the floor demands it.</p>
-        </div>
-        <div class="cred-item reveal">
-          <h4>Bootstrapped builders</h4>
-          <p>Small team, live customers, iterating in production. Clear email on the company domain: info@atworks.in.</p>
+    <!-- About -->
+    <section id="about" class="border-y border-chalk/10 bg-ink-elev/60">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+        <p class="reveal font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ember">About</p>
+        <h2 class="reveal mt-3 max-w-2xl font-display text-[clamp(1.9rem,4vw,2.75rem)] font-bold leading-tight tracking-[-0.03em]">
+          Bootstrapped in Dhule. Shipping production systems since 2021.
+        </h2>
+        <p class="reveal mt-4 max-w-2xl text-chalk-muted md:text-lg leading-relaxed">
+          AtWorks is a small Indian software company building tools that operators touch every day — waiters, kitchen staff, nurses, and facility leads. We start from the floor workflow, then harden it into multi-tenant SaaS.
+        </p>
+
+        <div class="reveal mt-12 grid gap-8 sm:grid-cols-3">
+          <div>
+            <p class="font-display text-xl font-bold tracking-tight">Operator-first</p>
+            <p class="mt-2 text-sm leading-relaxed text-chalk-muted">Next action in a few taps. Designed for people mid-shift, not for demo decks.</p>
+          </div>
+          <div>
+            <p class="font-display text-xl font-bold tracking-tight">India-native</p>
+            <p class="mt-2 text-sm leading-relaxed text-chalk-muted">GST, UPI-friendly flows, bilingual UX, and patterns that match how Indian SMBs actually work.</p>
+          </div>
+          <div>
+            <p class="font-display text-xl font-bold tracking-tight">Live in production</p>
+            <p class="mt-2 text-sm leading-relaxed text-chalk-muted">AtRestro and AtStock are running systems today. We iterate with real tenants, not vaporware roadmaps.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="shell">
-      <p class="section-kicker reveal">Roadmap</p>
-      <h2 class="section-title reveal">What we are building next</h2>
-      <p class="section-sub reveal">Secondary to live products — honest pipeline, not vaporware.</p>
-      <div class="roadmap-list">
-        <div class="road-card reveal">
-          <p class="soon">In progress</p>
-          <h3>AtTransit</h3>
-          <p>Logistics and fleet visibility for regional operators.</p>
-        </div>
-        <div class="road-card reveal">
-          <p class="soon">Planned</p>
-          <h3>AtLeuf</h3>
-          <p>Petrol pump ops — sales, stock, and station reporting.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="shell" style="padding-bottom: 5.5rem;">
-      <div class="contact-panel reveal">
-        <div>
-          <p class="section-kicker">Contact</p>
-          <h2 class="section-title" style="margin-bottom: 0.5rem;">Talk to AtWorks</h2>
-          <p style="color: var(--muted); max-width: 28rem;">Restaurant, clinic, or local ops — if you need software that works on the floor, write to us.</p>
-          <a class="contact-email" href="mailto:info@atworks.in">info@atworks.in</a>
-        </div>
-        <div class="contact-aside">
-          <p>We typically reply within one business day.</p>
-          <p style="margin-top: 1rem;">Products: <a href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer">AtRestro</a> · <a href="https://atstock.atworks.in" target="_blank" rel="noopener noreferrer">AtStock</a></p>
-          <p style="margin-top: 1rem;">Shortcuts: <a href="/atrestro">/atrestro</a> · <a href="/atstock">/atstock</a></p>
+    <!-- Contact -->
+    <section id="contact" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+      <div class="reveal relative overflow-hidden rounded-[2rem] border border-chalk/10 bg-ink-elev p-8 shadow-glow md:p-12">
+        <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-ember/15 blur-3xl animate-drift" aria-hidden="true"></div>
+        <div class="relative grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ember">Contact</p>
+            <h2 class="mt-3 font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold tracking-[-0.03em]">
+              Talk to the team that ships it.
+            </h2>
+            <p class="mt-3 max-w-md text-chalk-muted">
+              Restaurant, clinic, or facility ops — if you need software that holds up on a busy floor, write to us.
+            </p>
+            <a href="mailto:info@atworks.in"
+               class="mt-6 inline-flex items-center gap-3 font-display text-[clamp(1.5rem,3vw,2.1rem)] font-bold text-ember transition hover:text-ember-deep">
+              <span class="material-symbols-outlined text-[28px]">mail</span>
+              info@atworks.in
+            </a>
+          </div>
+          <div class="rounded-2xl border border-chalk/10 bg-ink/50 p-6 text-sm text-chalk-muted">
+            <p>We typically reply within one business day.</p>
+            <p class="mt-4">
+              Products:
+              <a class="font-semibold text-chalk hover:text-ember" href="https://atrestro.atworks.in" target="_blank" rel="noopener noreferrer">AtRestro</a>
+              ·
+              <a class="font-semibold text-chalk hover:text-sea" href="https://atstock.atworks.in" target="_blank" rel="noopener noreferrer">AtStock</a>
+            </p>
+            <p class="mt-4 font-mono text-xs text-chalk-faint">
+              Shortcuts: <a class="text-chalk-muted hover:text-chalk" href="/atrestro">/atrestro</a>
+              · <a class="text-chalk-muted hover:text-chalk" href="/atstock">/atstock</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="shell footer-inner">
-      <p>© 2026 AtWorks · Made in India</p>
-      <p><a href="mailto:info@atworks.in">info@atworks.in</a></p>
+  <footer class="border-t border-chalk/10 py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-sm text-chalk-muted md:px-8">
+      <p>© 2026 AtWorks · Made in Dhule, India · Building since 2021</p>
+      <p><a class="font-medium text-ember hover:text-ember-deep" href="mailto:info@atworks.in">info@atworks.in</a></p>
     </div>
   </footer>
 
   <script>
-    const nav = document.getElementById("nav");
-    const toggle = document.getElementById("navToggle");
-    const links = document.getElementById("navLinks");
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
 
-    window.addEventListener("scroll", () => {
-      nav.classList.toggle("is-scrolled", window.scrollY > 20);
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('nav-scrolled', window.scrollY > 16);
     }, { passive: true });
 
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.addEventListener('click', () => {
+      const open = !links.classList.contains('hidden');
+      links.classList.toggle('hidden', open);
+      links.classList.toggle('flex', !open);
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.querySelector('.material-symbols-outlined').textContent = open ? 'menu' : 'close';
     });
 
-    links.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        links.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+    links.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          links.classList.add('hidden');
+          links.classList.remove('flex');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.querySelector('.material-symbols-outlined').textContent = 'menu';
+        }
       });
     });
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          e.target.classList.add("in");
+          e.target.classList.add('in');
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
   </script>
 </body>
 </html>
